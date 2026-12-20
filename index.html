@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f6fb" />
+    <title>Prajval Kanda — Full-Stack Developer</title>
+    <script>
+      (() => {
+        let choice;
+        try {
+          choice = localStorage.getItem("prajval-profile-theme");
+        } catch (_) {}
+        const theme =
+          choice === "light" || choice === "dark"
+            ? choice
+            : matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+    <style>
+      /* Theme tokens */
+      :root {
+        color-scheme: light;
+        --page: #f4f6fb;
+        --card: #ffffff;
+        --text: #182338;
+        --muted: #526078;
+        --line: #e4e9f2;
+        --chip: #edf3ff;
+        --chip-text: #244d9d;
+        --accent: #4268d5;
+        --accent-2: #8e66db;
+        --focus: #315ed0;
+        --shadow:
+          0 24px 64px rgba(35, 49, 82, 0.12), 0 3px 10px rgba(35, 49, 82, 0.05);
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --page: #111827;
+        --card: #1b2638;
+        --text: #f2f5fb;
+        --muted: #b0bbce;
+        --line: #344156;
+        --chip: #283955;
+        --chip-text: #c0d4ff;
+        --accent: #91adff;
+        --accent-2: #c5a3ff;
+        --focus: #adc1ff;
+        --shadow:
+          0 24px 64px rgba(0, 0, 0, 0.36), 0 3px 10px rgba(0, 0, 0, 0.2);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        min-width: 320px;
+        background: var(--page);
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        padding: clamp(16px, 5vw, 56px);
+        background: var(--page);
+        color: var(--text);
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease;
+      }
+      button,
+      a {
+        font: inherit;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 3px;
+      }
+      .profile-card {
+        position: relative;
+        width: min(100%, 460px);
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 26px;
+        background: var(--card);
+        box-shadow: var(--shadow);
+        animation: arrive 0.65s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+        transition:
+          background-color 0.3s ease,
+          border-color 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .accent {
+        height: 8px;
+        background: linear-gradient(100deg, #527ce9, #a47ae8 58%, #e9a8c8);
+      }
+      .card-inner {
+        padding: clamp(24px, 6vw, 38px);
+      }
+      .topline {
+        display: flex;
+        justify-content: flex-end;
+        min-height: 44px;
+      }
+      .theme-toggle {
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background: var(--card);
+        color: var(--text);
+        cursor: pointer;
+        transition:
+          transform 0.2s ease,
+          background-color 0.3s ease,
+          border-color 0.3s ease;
+      }
+      .theme-toggle:hover {
+        transform: rotate(-10deg) scale(1.05);
+      }
+      .theme-toggle svg {
+        width: 20px;
+        height: 20px;
+      }
+      .icon-moon {
+        display: none;
+      }
+      [data-theme="dark"] .icon-sun {
+        display: none;
+      }
+      [data-theme="dark"] .icon-moon {
+        display: block;
+      }
+      .identity {
+        margin-top: 8px;
+        text-align: center;
+      }
+      .avatar {
+        width: 104px;
+        height: 104px;
+        margin: 0 auto 21px;
+        display: grid;
+        place-items: center;
+        border: 4px solid var(--card);
+        border-radius: 50%;
+        background: linear-gradient(140deg, #dce8ff, #f0dcff 55%, #ffe2ea);
+        box-shadow:
+          0 0 0 1px var(--line),
+          0 8px 22px rgba(73, 98, 165, 0.15);
+        color: #334e92;
+        font-size: 2rem;
+        font-weight: 750;
+        letter-spacing: -0.06em;
+      }
+      [data-theme="dark"] .avatar {
+        background: linear-gradient(140deg, #334b78, #584575 55%, #754d68);
+        color: #f4f1ff;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(2rem, 8vw, 2.45rem);
+        line-height: 1.12;
+        letter-spacing: -0.045em;
+      }
+      .role {
+        margin: 9px 0 0;
+        color: var(--accent);
+        font-size: 1rem;
+        font-weight: 650;
+      }
+      .bio {
+        max-width: 34ch;
+        margin: 21px auto 0;
+        color: var(--muted);
+        font-size: 0.98rem;
+        line-height: 1.65;
+      }
+      .skills {
+        margin-top: 27px;
+      }
+      .section-label {
+        margin: 0 0 12px;
+        color: var(--muted);
+        font-size: 0.72rem;
+        font-weight: 750;
+        letter-spacing: 0.14em;
+        text-align: center;
+        text-transform: uppercase;
+      }
+      .skill-list {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 9px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .skill-list li {
+        padding: 8px 13px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--chip);
+        color: var(--chip-text);
+        font-size: 0.86rem;
+        font-weight: 650;
+      }
+      .contact {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 29px;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+      }
+      .contact-link {
+        min-height: 48px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--card);
+        color: var(--text);
+        text-decoration: none;
+        font-size: 0.88rem;
+        font-weight: 620;
+        transition:
+          background-color 0.2s ease,
+          border-color 0.2s ease,
+          transform 0.2s ease;
+      }
+      .contact-link:last-child {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc(50% - 5px);
+      }
+      .contact-link:hover {
+        transform: translateY(-1px);
+        border-color: var(--accent);
+        background: var(--chip);
+      }
+      .contact-link svg {
+        width: 17px;
+        height: 17px;
+        flex: 0 0 auto;
+      }
+      @keyframes arrive {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @media (max-width: 380px) {
+        body {
+          padding: 12px;
+        }
+        .contact {
+          gap: 8px;
+        }
+        .contact-link {
+          gap: 6px;
+          padding-inline: 8px;
+          font-size: 0.82rem;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <article class="profile-card" aria-labelledby="profile-name">
+        <div class="accent" aria-hidden="true"></div>
+        <div class="card-inner">
+          <header class="topline">
+            <button
+              class="theme-toggle"
+              id="theme-toggle"
+              type="button"
+              aria-label="Switch to dark mode"
+              aria-pressed="false"
+            >
+              <svg
+                class="icon-sun"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4"></circle>
+                <path
+                  d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
+                ></path>
+              </svg>
+              <svg
+                class="icon-moon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M20.3 15.4A8.5 8.5 0 0 1 8.6 3.7 8.5 8.5 0 1 0 20.3 15.4Z"
+                ></path>
+                <path d="M16.5 3v3m-1.5-1.5h3"></path>
+              </svg>
+            </button>
+          </header>
+          <section class="identity" aria-label="Profile">
+            <div class="avatar" id="avatar" aria-hidden="true">P</div>
+            <h1 id="profile-name">Prajval Kanda</h1>
+            <p class="role" id="profile-role">Full-Stack Developer</p>
+            <p class="bio" id="profile-bio">
+              I build thoughtful, reliable web experiences from the first
+              component to the final deploy. Curious by nature, focused on
+              making the details feel effortless.
+            </p>
+          </section>
+          <section class="skills" aria-labelledby="skills-heading">
+            <h2 class="section-label" id="skills-heading">Core skills</h2>
+            <ul class="skill-list" id="skill-list">
+              <li>React.js</li>
+              <li>TypeScript</li>
+              <li>Node.js</li>
+              <li>DevOps</li>
+            </ul>
+          </section>
+          <nav
+            class="contact"
+            aria-label="Contact and profiles"
+            id="contact-links"
+          >
+            <a
+              class="contact-link"
+              id="email-link"
+              href="mailto:prajval@example.com"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <path d="m3 7 9 6 9-6"></path></svg
+              ><span>Email</span>
+            </a>
+            <a
+              class="contact-link"
+              href="https://github.com/yourusername"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub (opens in new tab)"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.05c-3.1.68-3.75-1.32-3.75-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.71-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.06 1.14a10.6 10.6 0 0 1 5.57 0c2.12-1.44 3.06-1.14 3.06-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.77 1.15 2.99 0 4.29-2.61 5.24-5.1 5.51.4.35.75 1.03.75 2.08V22c0 .29.2.64.77.53A11.1 11.1 0 0 0 12 .9Z"
+                ></path></svg
+              ><span>GitHub</span>
+            </a>
+            <a
+              class="contact-link"
+              href="https://www.linkedin.com/in/yourusername"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn (opens in new tab)"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.9H4.99V9.43h2.94v9.47ZM6.46 8.14a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4ZM19 18.9h-2.93v-4.61c0-1.1-.02-2.52-1.54-2.52-1.54 0-1.78 1.2-1.78 2.44v4.69H9.82V9.43h2.81v1.29h.04c.39-.74 1.35-1.52 2.78-1.52 2.97 0 3.53 1.95 3.53 4.49v5.21Z"
+                ></path></svg
+              ><span>LinkedIn</span>
+            </a>
+          </nav>
+        </div>
+      </article>
+    </main>
+    <script>
+      // Edit profile details here; all rendered profile content comes from this object.
+      const profile = {
+        name: "Prajval Kanda",
+        role: "Full-Stack Developer",
+        bio: "I build thoughtful, reliable web experiences from the first component to the final deploy. Curious by nature, focused on making the details feel effortless.",
+        skills: ["React.js", "TypeScript", "Node.js", "DevOps"],
+        email: "prajval@example.com",
+        github: "https://github.com/yourusername",
+        linkedin: "https://www.linkedin.com/in/yourusername",
+      };
+
+      const root = document.documentElement;
+      const themeButton = document.getElementById("theme-toggle");
+
+      // Populate the easy-to-edit profile configuration.
+      document.getElementById("profile-name").textContent = profile.name;
+      document.getElementById("profile-role").textContent = profile.role;
+      document.getElementById("profile-bio").textContent = profile.bio;
+      document.getElementById("avatar").textContent = profile.name
+        .trim()
+        .split(/\s+/)
+        .map((part) => part[0])
+        .join("")
+        .slice(0, 2)
+        .toUpperCase();
+      document.getElementById("skill-list").replaceChildren(
+        ...profile.skills.map((skill) => {
+          const item = document.createElement("li");
+          item.textContent = skill;
+          return item;
+        }),
+      );
+      const emailLink = document.getElementById("email-link");
+      emailLink.href = `mailto:${profile.email}`;
+      document.querySelector('a[aria-label^="GitHub"]').href = profile.github;
+      document.querySelector('a[aria-label^="LinkedIn"]').href =
+        profile.linkedin;
+
+      function syncThemeButton() {
+        const dark = root.dataset.theme === "dark";
+        themeButton.setAttribute("aria-pressed", String(dark));
+        themeButton.setAttribute(
+          "aria-label",
+          dark ? "Switch to light mode" : "Switch to dark mode",
+        );
+      }
+      syncThemeButton();
+      themeButton.addEventListener("click", () => {
+        const theme = root.dataset.theme === "dark" ? "light" : "dark";
+        root.dataset.theme = theme;
+        try {
+          localStorage.setItem("prajval-profile-theme", theme);
+        } catch (_) {}
+        syncThemeButton();
+      });
+    </script>
+  </body>
+</html>
